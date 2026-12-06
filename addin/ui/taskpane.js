@@ -1,4 +1,4 @@
-/* DSH 助手 · taskpane 逻辑 */
+/* Grok Assistant · Taskpane UI logic */
 (function () {
     'use strict';
 
@@ -32,7 +32,7 @@
     }
 
     function kindLabel(kind) {
-        return kind === 'et' ? 'WPS 表格' : kind === 'wpp' ? 'WPS 演示' : kind === 'wps' ? 'WPS 文字' : 'WPS';
+        return kind === 'et' ? 'WPS Spreadsheets' : kind === 'wpp' ? 'WPS Presentation' : kind === 'wps' ? 'WPS Writer' : 'WPS Office';
     }
 
     /* ---------------------------------------------------------------- 状态 */
@@ -48,13 +48,13 @@
             .then(function (d) {
                 if (!d || !d.ok) throw new Error('bad');
                 if (!d.dsh || !d.dsh.found) {
-                    setConn('err', '已连本地桥，但未找到 DSH 桌面端');
+                    setConn('err', 'Bridge connected, but XAI_API_KEY / CLI backend not ready');
                 } else {
-                    setConn('ok', '已就绪 · ' + d.model + ' · ' + (d.busy ? '处理中' : '空闲'));
+                    setConn('ok', 'Ready · ' + d.model + ' · ' + (d.busy ? 'Working' : 'Idle'));
                 }
             })
             .catch(function () {
-                setConn('err', '本地桥未启动（请运行 启动DSH桥.cmd）');
+                setConn('err', 'Local bridge offline (run: npm start)');
             });
     }
 
@@ -89,7 +89,7 @@
     }
 
     function metaFor(ai) {
-        return '<a data-act="insert">插入文档</a><a data-act="copy">复制</a>';
+        return '<a data-act="insert">Insert</a><a data-act="copy">Copy</a>';
     }
 
     chatEl.addEventListener('click', function (ev) {
@@ -104,7 +104,7 @@
         } else if (act === 'insert') {
             var ok = false;
             try { ok = dshInsertText(text); } catch (e) { ok = false; }
-            hint(ok ? '已插入到文档' : '插入失败，请先点回文档定位光标');
+            hint(ok ? 'Inserted into document' : 'Insert failed: click inside the document first');
         }
     });
 
@@ -118,9 +118,9 @@
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            hint('已复制');
+            hint('Copied');
         } catch (e) {
-            hint('复制失败');
+            hint('Copy failed');
         }
     }
 
@@ -128,28 +128,28 @@
     function hint(msg) {
         hintEl.textContent = msg;
         if (hintTimer) clearTimeout(hintTimer);
-        hintTimer = setTimeout(function () { hintEl.textContent = 'Ctrl+Enter 发送'; }, 2600);
+        hintTimer = setTimeout(function () { hintEl.textContent = 'Ctrl+Enter to send'; }, 2600);
     }
 
     /* ------------------------------------------------------------ 提示词构造 */
 
     var QUICK = {
-        polish: '润色以下内容：更通顺、更专业，保持原意、结构与篇幅基本不变。',
-        translate: '把以下内容翻译成英文，要求准确、地道，保留专有名词与数字。',
-        summary: '用不超过 5 条要点总结以下内容。',
-        expand: '把以下内容扩写得更完整（约 1.5 倍篇幅），保持原有语气与全部事实。',
-        explain: '解释以下内容的含义与关键概念，用通俗易懂的语言。',
-        table: '把以下内容整理成 Markdown 表格，列名简洁。'
+        polish: 'Polish the following text to be clearer and more professional while preserving the original meaning and structure.',
+        translate: 'Translate the following text into natural, accurate English, preserving technical terms and numbers.',
+        summary: 'Summarize the following text in up to 5 concise bullet points.',
+        expand: 'Expand the following text (~1.5x length) with clearer detail while keeping all original facts and tone.',
+        explain: 'Explain the meaning and key concepts of the following text in plain language.',
+        table: 'Organize the following information into a clean Markdown table with concise headers.'
     };
 
     function buildPrompt(userText, sel, info) {
         var parts = [];
-        parts.push('你是嵌入在 ' + kindLabel(info.kind) + ' 里的中文写作助手，正在协助处理文档《' + (info.name || '未命名文档') + '》。');
+        parts.push('You are an AI writing assistant embedded in ' + kindLabel(info.kind) + ', helping edit "' + (info.name || 'Untitled') + '".');
         if (sel) {
-            parts.push('【选中内容开始】\n' + sel + '\n【选中内容结束】');
+            parts.push('[Selected Text]\n' + sel + '\n[/Selected Text]');
         }
-        parts.push('【用户请求】\n' + userText);
-        parts.push('要求：直接输出最终结果本身，可被原样粘贴回文档；不要复述任务、不要输出"好的/以下是"之类的开场白、不要用 ``` 代码块包裹整段结果。若任务是改写，给出完整改写后的文本。');
+        parts.push('[Request]\n' + userText);
+        parts.push('Output only the final result ready to paste back into the document. Do not add preamble or wrap the entire response in a code fence.');
         return parts.join('\n\n');
     }
 
@@ -158,7 +158,7 @@
     function setBusy(b) {
         state.busy = b;
         sendBtn.disabled = b;
-        sendBtn.textContent = b ? '生成中…' : '发送';
+        sendBtn.textContent = b ? 'Generating...' : 'Send';
         stopBtn.hidden = !b;
         inputEl.disabled = false;
     }
@@ -182,32 +182,32 @@
             } else if (d.type === 'error') {
                 finished = true;
                 es.close();
-                onDone(d.message || '未知错误', '');
+                onDone(d.message || 'Unknown error', '');
             }
         };
         es.onerror = function () {
             if (finished) return;
             es.close();
-            onDone('与本地桥的连接中断', '');
+            onDone('Connection to local bridge interrupted', '');
         };
     }
 
     function send(userText, opts) {
         opts = opts || {};
-        if (state.busy) { hint('正在生成，请稍候'); return; }
+        if (state.busy) { hint('Still generating, please wait'); return; }
         var text = String(userText || inputEl.value || '').trim();
-        if (!text) { hint('先写点什么吧'); inputEl.focus(); return; }
+        if (!text) { hint('Enter a prompt first'); inputEl.focus(); return; }
 
         var info = hostInfo();
         var sel = '';
         if (withSel.checked && !opts.noSelection) {
             try { sel = dshGetSelectionText(); } catch (e) { sel = ''; }
             sel = (sel || '').replace(/\r/g, '').trim();
-            if (sel.length > 20000) sel = sel.slice(0, 20000) + '\n…（已截断）';
+            if (sel.length > 20000) sel = sel.slice(0, 20000) + '\n... (truncated)';
         }
 
-        var label = '【' + kindLabel(info.kind) + (info.name ? '·' + info.name : '') + '】' + text;
-        if (sel) label += '\n（附选中内容 ' + sel.length + ' 字）';
+        var label = '[' + kindLabel(info.kind) + (info.name ? ' · ' + info.name : '') + '] ' + text;
+        if (sel) label += '\n(with ' + sel.length + ' selected chars)';
         addBubble('me', label);
         inputEl.value = '';
         setBusy(true);
@@ -230,7 +230,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         }).then(function (r) { return r.json(); }).then(function (d) {
-            if (!d || !d.ok) throw new Error((d && d.error) || '请求失败');
+            if (!d || !d.ok) throw new Error((d && d.error) || 'Request failed');
             state.jobId = d.jobId;
             streamJob(d.jobId, function (delta) {
                 acc += delta;
@@ -260,7 +260,7 @@
             ai.bubble.textContent = String((e && e.message) || e);
             ai.wrap.className = 'msg ai err';
             setBusy(false);
-            setConn('err', '本地桥未启动（请运行 启动DSH桥.cmd）');
+            setConn('err', 'Local bridge offline (run: npm start)');
         });
     }
 
@@ -270,7 +270,7 @@
         try {
             var s = dshGetSelectionText() || '';
             s = s.replace(/\r/g, '');
-            selInfo.textContent = s.trim() ? ('选中 ' + s.trim().length + ' 字') : '未选中';
+            selInfo.textContent = s.trim() ? (s.trim().length + ' chars selected') : 'No selection';
         } catch (e) {
             selInfo.textContent = '';
         }
@@ -312,16 +312,16 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ jobId: state.jobId })
         }).catch(function () { });
-        hint('已请求停止');
+        hint('Stop requested');
     });
 
     $('btnSel').addEventListener('click', function () {
         refreshSelInfo();
         try {
             var s = (dshGetSelectionText() || '').replace(/\r/g, '').trim();
-            if (s) hint('已读取 ' + s.length + ' 字');
-            else hint('未读取到选中内容');
-        } catch (e) { hint('读取失败'); }
+            if (s) hint('Read ' + s.length + ' chars');
+            else hint('No selection found');
+        } catch (e) { hint('Failed to read selection'); }
     });
 
     /* ----------------------------------------------- 功能区按钮转发的动作 */
@@ -336,12 +336,12 @@
         if (act === '__new__') {
             state.sessionId = null;
             try { localStorage.removeItem(SKEY); } catch (e) { }
-            hint('已开始新会话');
+            hint('Started new chat');
             return;
         }
         if (act === 'ask') {
             inputEl.focus();
-            hint('在下方输入你的问题');
+            hint('Type your question below');
             return;
         }
         if (QUICK[act]) {

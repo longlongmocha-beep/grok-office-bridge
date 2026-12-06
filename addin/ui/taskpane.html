@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DSH 助手</title>
+    <title>Grok Assistant</title>
     <link rel="stylesheet" href="./taskpane.css">
 </head>
 <body>
@@ -12,42 +12,42 @@
             <div class="brand">
                 <img src="../images/logo.svg" alt="" class="logo">
                 <div class="brand-txt">
-                    <div class="title">DSH 助手</div>
-                    <div class="sub" id="hostLabel">WPS</div>
+                    <div class="title">Grok Assistant</div>
+                    <div class="sub" id="hostLabel">WPS Office</div>
                 </div>
             </div>
             <div class="hd-actions">
-                <button class="icon-btn" id="btnNew" title="新会话">＋</button>
+                <button class="icon-btn" id="btnNew" title="New Chat">+</button>
             </div>
         </header>
 
-        <div class="conn" id="conn"><span class="dot wait"></span><span id="connText">正在连接本地桥…</span></div>
+        <div class="conn" id="conn"><span class="dot wait"></span><span id="connText">Connecting to local bridge...</span></div>
 
         <main class="chat" id="chat">
             <div class="empty" id="empty">
-                <p class="empty-t">选中文档内容，然后告诉我要做什么。</p>
+                <p class="empty-t">Select text in your document and tell Grok what to do.</p>
                 <div class="chips" id="chips">
-                    <button class="chip" data-act="polish">润色选中</button>
-                    <button class="chip" data-act="translate">翻译成英文</button>
-                    <button class="chip" data-act="summary">总结要点</button>
-                    <button class="chip" data-act="expand">扩写一段</button>
-                    <button class="chip" data-act="explain">解释这段</button>
-                    <button class="chip" data-act="table">整理成表格</button>
+                    <button class="chip" data-act="polish">Polish</button>
+                    <button class="chip" data-act="translate">Translate</button>
+                    <button class="chip" data-act="summary">Summarize</button>
+                    <button class="chip" data-act="expand">Expand</button>
+                    <button class="chip" data-act="explain">Explain</button>
+                    <button class="chip" data-act="table">To Table</button>
                 </div>
             </div>
         </main>
 
         <div class="composer">
             <div class="ctx">
-                <label class="ck"><input type="checkbox" id="withSel" checked> 附带选中内容</label>
-                <button class="mini" id="btnSel" title="读取当前选中的文字">读取选中</button>
+                <label class="ck"><input type="checkbox" id="withSel" checked> Include selection</label>
+                <button class="mini" id="btnSel" title="Read current document selection">Read Selection</button>
                 <span class="sel-info" id="selInfo"></span>
             </div>
-            <textarea id="input" rows="3" placeholder="例如：把这段改写得更有说服力 / 翻译成英文 / 列一个提纲…"></textarea>
+            <textarea id="input" rows="3" placeholder="e.g., Rewrite more concisely / Translate to English / Create an outline..."></textarea>
             <div class="row">
-                <button class="ghost" id="btnStop" hidden>停止</button>
-                <span class="hint" id="hint">Ctrl+Enter 发送</span>
-                <button class="primary" id="btnSend">发送</button>
+                <button class="ghost" id="btnStop" hidden>Stop</button>
+                <span class="hint" id="hint">Ctrl+Enter to send</span>
+                <button class="primary" id="btnSend">Send</button>
             </div>
         </div>
     </div>
