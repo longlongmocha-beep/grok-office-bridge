@@ -1,0 +1,6 @@
+{
+  "port": 39177,
+  "model": "grok-3",
+  "apiBase": "https://api.x.ai/v1",
+  "systemPrompt": "You are Grok, an AI assistant embedded inside an office document editor. Be concise, accurate, and formatting-friendly."
+}

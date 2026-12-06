@@ -1,0 +1,24 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
+    <ribbon startFromScratch="false">
+        <tabs>
+            <tab id="dshTab" label="DSH 助手">
+                <group id="dshGroupMain" label="助手">
+                    <button id="btnOpenPane" label="打开 DSH 助手"
+                            onAction="OnAction" getImage="GetImage" size="large" visible="true"/>
+                    <button id="btnNewChat" label="新会话"
+                            onAction="OnAction" getImage="GetImage" size="large" visible="true"/>
+                </group>
+                <group id="dshGroupQuick" label="对选中内容">
+                    <button id="btnAsk" label="提问"
+                            onAction="OnAction" getImage="GetImage" size="large" visible="true"/>
+                    <button id="btnPolish" label="润色"
+                            onAction="OnAction" getImage="GetImage" size="large" visible="true"/>
+                    <button id="btnTranslate" label="翻译成中文"
+                            onAction="OnAction" getImage="GetImage" size="large" visible="true"/>
+                    <button id="btnSummary" label="总结要点"
+                            onAction="OnAction" getImage="GetImage" size="large" visible="true"/>
+                </group>
+            </tab>
+        </tabs>
+    </ribbon>
+</customUI>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DSH 助手</title>
+    <link rel="stylesheet" href="./taskpane.css">
+</head>
+<body>
+    <div id="app">
+        <header class="hd">
+            <div class="brand">
+                <img src="../images/logo.svg" alt="" class="logo">
+                <div class="brand-txt">
+                    <div class="title">DSH 助手</div>
+                    <div class="sub" id="hostLabel">WPS</div>
+                </div>
+            </div>
+            <div class="hd-actions">
+                <button class="icon-btn" id="btnNew" title="新会话">＋</button>
+            </div>
+        </header>
+
+        <div class="conn" id="conn"><span class="dot wait"></span><span id="connText">正在连接本地桥…</span></div>
+
+        <main class="chat" id="chat">
+            <div class="empty" id="empty">
+                <p class="empty-t">选中文档内容，然后告诉我要做什么。</p>
+                <div class="chips" id="chips">
+                    <button class="chip" data-act="polish">润色选中</button>
+                    <button class="chip" data-act="translate">翻译成英文</button>
+                    <button class="chip" data-act="summary">总结要点</button>
+                    <button class="chip" data-act="expand">扩写一段</button>
+                    <button class="chip" data-act="explain">解释这段</button>
+                    <button class="chip" data-act="table">整理成表格</button>
+                </div>
+            </div>
+        </main>
+
+        <div class="composer">
+            <div class="ctx">
+                <label class="ck"><input type="checkbox" id="withSel" checked> 附带选中内容</label>
+                <button class="mini" id="btnSel" title="读取当前选中的文字">读取选中</button>
+                <span class="sel-info" id="selInfo"></span>
+            </div>
+            <textarea id="input" rows="3" placeholder="例如：把这段改写得更有说服力 / 翻译成英文 / 列一个提纲…"></textarea>
+            <div class="row">
+                <button class="ghost" id="btnStop" hidden>停止</button>
+                <span class="hint" id="hint">Ctrl+Enter 发送</span>
+                <button class="primary" id="btnSend">发送</button>
+            </div>
+        </div>
+    </div>
+    <script src="../js/util.js"></script>
+    <script src="./taskpane.js"></script>
+</body>
+</html>

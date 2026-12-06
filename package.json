@@ -1,0 +1,11 @@
+{
+  "name": "grok-office-bridge",
+  "version": "0.1.0",
+  "description": "Zero-dependency Node.js SSE bridge & Office JS Add-in embedding Grok and local headless AI agents into WPS Office.",
+  "main": "bridge/grok_bridge.js",
+  "scripts": {
+    "start": "node bridge/grok_bridge.js",
+    "start:cli": "node bridge/local_cli_server.js"
+  },
+  "license": "MIT"
+}

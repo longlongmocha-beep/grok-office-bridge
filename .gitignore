@@ -1,0 +1,7 @@
+node_modules/
+bridge/config.json
+logs/
+state/
+.env
+.DS_Store
+Thumbs.db

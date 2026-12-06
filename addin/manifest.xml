@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JsPlugin>
+  <ApiVersion>1.0.0</ApiVersion>
+  <Name>dshwps</Name>
+  <Description>DSH 助手：在 WPS 里直接调用本机 DeepSeek Harness 处理选区与文档</Description>
+</JsPlugin>
